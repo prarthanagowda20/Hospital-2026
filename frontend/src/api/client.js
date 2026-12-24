@@ -32,7 +32,7 @@ async function request(path, options = {}) {
   });
 
   if (!res.ok) {
-    let errDetail = `Request failed (${res.status})`;
+    let errDetail = `Request failed (${res.status}) [${API_BASE}${path}]`;
     try {
       const data = await res.json();
       if (data?.detail) {
