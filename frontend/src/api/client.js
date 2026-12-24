@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_BASE || '/api';
+const rawApiBase = (import.meta.env.VITE_API_BASE || '/api').trim().replace(/\/+$/, '');
+const API_BASE =
+  rawApiBase.startsWith('http') && !rawApiBase.endsWith('/api')
+    ? `${rawApiBase}/api`
+    : rawApiBase;
 
 export function getStoredToken() {
   return localStorage.getItem('aegismed_token');

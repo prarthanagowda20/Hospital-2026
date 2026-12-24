@@ -92,7 +92,10 @@ export function HospitalProvider({ children }) {
 
     const connect = () => {
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = import.meta.env.VITE_WS_URL || `${proto}//${window.location.host}/ws`;
+      const rawWsUrl = (import.meta.env.VITE_WS_URL || '').trim().replace(/\/+$/, '');
+      const wsUrl = rawWsUrl
+        ? (rawWsUrl.endsWith('/ws') ? rawWsUrl : `${rawWsUrl}/ws`)
+        : `${proto}//${window.location.host}/ws`;
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 
